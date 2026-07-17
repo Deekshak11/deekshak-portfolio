@@ -24,8 +24,6 @@ export type CaseStudy = {
   imageAlt?: string;
   liveUrl?: string;
   githubUrl?: string;
-  /** Free n8n.io community template (optional) */
-  templateUrl?: string;
   demoVideoUrl?: string;
   workflowDownload?: string;
   sourceLabel?: string;
@@ -74,7 +72,7 @@ export const caseStudies: CaseStudy[] = [
       "End-to-end outbound OS: agency enrich → Apollo scrape → Instantly campaign → email verify.",
     problem:
       "Outbound dies on generic sequences and manual research. Teams need volume with real personalization.",
-    role: "Orchestrator — multi-stage n8n GTM/BDR system.",
+    role: "Orchestrator — multi-stage GTM/BDR automation on n8n.",
     build:
       "Airtable-backed agency enrichment, Apollo lead scrape, Instantly campaign create, deliverability verification.",
     result:
@@ -84,10 +82,9 @@ export const caseStudies: CaseStudy[] = [
     hireRank: 2,
     featured: true,
     image: "/projects/n8n-bdr-gtm.png",
-    imageAlt: "n8n canvas — AI BDR / GTM engine multi-stage workflow",
-    githubUrl: links.repos.n8nAutomations,
-    templateUrl: links.n8nTemplates.bdr,
-    sourceLabel: "n8n automation",
+    imageAlt: "n8n canvas — AI BDR / GTM multi-stage workflow",
+    githubUrl: links.repos.automationSystems,
+    sourceLabel: "n8n · GitHub",
     bullets: [
       "Agency + ICP enrichment",
       "Apollo scrape → Airtable leads",
@@ -113,9 +110,8 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
     image: "/projects/n8n-email-rag.png",
     imageAlt: "n8n canvas — AI email summarize, classify, RAG respond",
-    githubUrl: links.repos.n8nAutomations,
-    templateUrl: links.n8nTemplates.emailRag,
-    sourceLabel: "n8n automation",
+    githubUrl: links.repos.automationSystems,
+    sourceLabel: "n8n · GitHub",
     bullets: [
       "Docs vectorized to Qdrant",
       "Classify + grounded draft",
@@ -140,9 +136,8 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
     image: "/projects/n8n-hubspot-enrich.png",
     imageAlt: "n8n canvas — HubSpot enrichment and personalized outreach",
-    githubUrl: links.repos.n8nAutomations,
-    templateUrl: links.n8nTemplates.hubspot,
-    sourceLabel: "n8n automation",
+    githubUrl: links.repos.automationSystems,
+    sourceLabel: "n8n · GitHub",
     bullets: [
       "HubSpot-triggered enrich",
       "Social profile scrape + merge",
@@ -168,9 +163,8 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
     image: "/projects/n8n-lead-research.png",
     imageAlt: "n8n canvas — AI lead research and personalized email",
-    githubUrl: links.repos.n8nAutomations,
-    templateUrl: links.n8nTemplates.leadResearch,
-    sourceLabel: "n8n automation",
+    githubUrl: links.repos.automationSystems,
+    sourceLabel: "n8n · GitHub",
     bullets: [
       "Per-lead company research",
       "AI sales email draft",
@@ -213,36 +207,68 @@ export const caseStudies: CaseStudy[] = [
       "There was no single product screen. The “UI” was calendar notifications and messages recipients already use. The control plane was agent config + logs. After retiring Hermes, there is no live instance to open — so this card is an architecture explanation, not a fake mockup.",
   },
   {
-    id: "autonomous-lead-gen",
-    period: "Late 2025",
-    name: "Autonomous Lead Generation",
+    id: "agency-os-antigravity",
+    period: "Late 2025 – early 2026",
+    name: "Agency OS (Antigravity)",
     outcomeLine:
-      "Pipeline: source leads → enrich & verify → hyper-personalized assets → deliver — with verify-before-send so junk never ships.",
+      "Autonomous outbound factory for Fractional CFOs — Golden Sheet/GDoc cloning at scale on Modal + Google Workspace, quality-first “Profit Gap” assets.",
     problem:
-      "Generic cold outbound is ignored; hand personalization does not scale. Teams either spam or stall.",
-    role: "Pipeline owner — orchestration across scrape/enrich, LLM personalization, and delivery gates.",
+      "Spray-and-pray outbound destroys boutique trust. fCFOs need hyper-personalized magnets and campaigns without $25k/mo retainers.",
+    role: "Built Agency OS with Antigravity agent rules — constitution, memory, production runners, token-volume auth pattern.",
     build:
-      "Python-side jobs and agent tooling (Antigravity-era stack) on Modal-class compute: pull leads, enrich, generate personalized copy, verify emails/data, then enqueue send. Failures dead-letter instead of silent drop.",
+      "Verified Clone Pattern: clone production-perfect Sheets + GDocs, personalize at scale with multi-OAuth token pool on Modal volumes. V7 asset generator hard-fails instead of silent low-quality fallbacks. Batches of 1k+ verified assets.",
     result:
-      "Higher-signal outreach with a hard gate: nothing leaves without verify-before-send discipline.",
-    tools: ["Python", "Modal", "Agent tooling", "LLMs", "Enrichment APIs"],
+      "Production outbound system with SOPs, glass-box telemetry, and agent-operated mass personalization — documented end-to-end.",
+    tools: ["Python", "Modal", "Google Workspace APIs", "Antigravity / OpenCode", "Perplexity"],
     tag: "AI",
     hireRank: 7,
-    githubUrl: links.repos.leadGen,
-    sourceLabel: "Shadow pipeline · explained",
+    githubUrl: links.repos.agencyOs,
+    sourceLabel: "Full system · GitHub",
     bullets: [
-      "Source → enrich → personalize",
-      "Verify-before-send gate",
-      "Batch jobs, not a chat UI",
+      "Profit Gap / Runway Analysis assets",
+      "Modal runners + OAuth volume",
+      "AGENTS / MEMORY / STATUS operating system",
     ],
     howItWorks:
-      "A batch-oriented pipeline, not a chatbot. Jobs pulled candidate accounts, enriched firmographic/contact data, asked the model for personalized openers grounded in that data, then ran verification (email validity / completeness). Only rows that passed went to delivery. Think “factory line,” not “one window.”",
+      "Antigravity is the agent persona that runs Agency OS: always read AGENTS → STATUS → MEMORY before work. Production scripts (modal_verified_runner_turbo, verified_asset_generator) clone golden templates, apply lead-specific personalization, write campaign-ready assets. Auth tokens refresh on a Modal volume shared by runners — never baked into images.",
     connectedTo:
-      "Data sources / scrapers → enrichment APIs → LLM personalization → verification → send provider or CRM. Orchestration lived in scripts + agent runners; state often landed in sheets or intermediate stores for review.",
+      "Apollo-class lead sources → Python/Modal factory → Google Sheets + Docs → campaign ESP handoff. Agent skills cover lead-generation, asset-cloning, session-protocol.",
     hosting:
-      "Compute on Modal (or similar serverless Python host); models via API; no public frontend. Operated as jobs I triggered or scheduled — infrastructure, not a SaaS homepage.",
+      "Modal cloud for batch generation; Google Workspace as asset plane; agent workspace on OpenCode/Antigravity. Public docs + scripts: github.com/Deekshak11/agency-os. Private full backup: Agency_OS.",
     whyNoScreenshot:
-      "Shadow pipeline: the valuable surface is logs, spreadsheets of drafts, and send queues — not a branded app. Capturing “the product” would mean dumping private lead data or a terminal of job runs. Explanation is the honest hire-ready proof.",
+      "The product surface is batch jobs, Google assets, and agent context files — not one app window. Open GitHub for architecture, SOPs, and runners; portfolio explains the system without leaking client lead data.",
+  },
+  {
+    id: "signal-os",
+    period: "2026",
+    name: "Signal OS / Agentic infrastructure",
+    outcomeLine:
+      "Always-on agentic infrastructure — Mission Control, Hermes runtime, Hindsight memory, hourly GitHub DR backups. First wedge: Show-Rate Guardian.",
+    problem:
+      "Solo operators need 24/7 agent ops with memory, skills, and restore-from-wipe resilience — not a chat tab that forgets everything.",
+    role: "Designed and operated Signal OS / Agentic OS stack; Mission Control UI; backup/restore protocol.",
+    build:
+      "Docker agent runtime + Mission Control (chat, kanban, memory) + Hindsight graph + skill packs + hourly GitHub sync. Harness vision: UI independent of underlying model/runtime.",
+    result:
+      "Documented, restorable agentic infrastructure with Show-Rate as the first product skill wedge.",
+    tools: ["Hermes", "Docker", "Hindsight", "Mission Control", "GitHub backup"],
+    tag: "AI Agents",
+    hireRank: 8,
+    githubUrl: links.repos.signalOs,
+    sourceLabel: "Infrastructure · GitHub",
+    bullets: [
+      "Mission Control + agent runtime",
+      "Hindsight memory graph",
+      "Hourly DR backup to GitHub",
+    ],
+    howItWorks:
+      "Signal OS is the always-on layer under product skills. Hermes (or equivalent) runs 24/7; Mission Control surfaces chat, kanban, and memory; Hindsight stores long-term graph memory; skills like Show-Rate Guardian plug in as operator-facing wedges.",
+    connectedTo:
+      "Agent runtime → skills (Show-Rate, etc.) → tools/APIs → Hindsight + session capture → GitHub backup for disaster recovery.",
+    hosting:
+      "Docker Compose historically on VPS; public docs on github.com/Deekshak11/signal-os. Full runtime state stays in private Agentic-OS backup.",
+    whyNoScreenshot:
+      "Ops surface is Mission Control + agent sessions, often private. Architecture docs and Show-Rate skills on GitHub are the hire-facing proof.",
   },
   {
     id: "automation-foundations",
@@ -260,7 +286,7 @@ export const caseStudies: CaseStudy[] = [
     tools: ["n8n", "Make", "Zapier", "Webhooks", "CRM"],
     tag: "Automation",
     hireRank: 8,
-    githubUrl: links.repos.n8nAutomations,
+    githubUrl: links.repos.automationSystems,
     sourceLabel: "Ops layer · explained",
     bullets: [
       "Retries + dead-letters",

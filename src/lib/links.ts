@@ -1,6 +1,7 @@
 /**
  * Canonical hire links — site, GitHub, LinkedIn, demos.
- * GitHub: Deekshak11 (public portfolio repos, 2026).
+ * GitHub: Deekshak11 — public portfolio repos rebuilt from real project sources.
+ * No third-party template marketplace links.
  */
 
 export const links = {
@@ -24,18 +25,13 @@ export const links = {
   repos: {
     businessOs: "https://github.com/Deekshak11/business-os",
     portfolio: "https://github.com/Deekshak11/deekshak-portfolio",
-    n8nAutomations: "https://github.com/Deekshak11/n8n-automations",
+    agencyOs: "https://github.com/Deekshak11/agency-os",
     showRate: "https://github.com/Deekshak11/show-rate-guardian",
-    leadGen: "https://github.com/Deekshak11/autonomous-lead-gen",
-    automationFoundations: "https://github.com/Deekshak11/n8n-automations",
-  },
-
-  /** Free community n8n templates (importable) */
-  n8nTemplates: {
-    bdr: "https://n8n.io/workflows/6983",
-    emailRag: "https://n8n.io/workflows/2852",
-    hubspot: "https://n8n.io/workflows/7233",
-    leadResearch: "https://n8n.io/workflows/5938",
+    signalOs: "https://github.com/Deekshak11/signal-os",
+    automationSystems: "https://github.com/Deekshak11/automation-systems",
+    /** @deprecated use agencyOs */
+    leadGen: "https://github.com/Deekshak11/agency-os",
+    n8nAutomations: "https://github.com/Deekshak11/automation-systems",
   },
 } as const;
 
