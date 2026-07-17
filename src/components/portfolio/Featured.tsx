@@ -116,11 +116,21 @@ export function Featured() {
               >
                 View snapshot
               </button>
+              {hasUrl(p.githubUrl) ? (
+                <a
+                  href={p.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="glass-strong inline-flex min-h-11 w-full items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold transition hover:bg-white/10 sm:w-auto"
+                >
+                  GitHub
+                </a>
+              ) : null}
               <a
                 href="#work"
                 className="inline-flex min-h-11 w-full items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold text-foreground/90 hover:text-foreground sm:w-auto"
               >
-                n8n automations ↓
+                More work ↓
               </a>
             </div>
           </div>

@@ -12,15 +12,11 @@ const channels = [
     value: links.linkedinDisplay,
     href: links.linkedin,
   },
-  ...(hasUrl(links.github)
-    ? [
-        {
-          label: "GitHub",
-          value: links.githubDisplay,
-          href: links.github,
-        },
-      ]
-    : []),
+  {
+    label: "GitHub",
+    value: links.githubDisplay,
+    href: links.github,
+  },
   {
     label: "Live demo",
     value: "app.deekshak.site",

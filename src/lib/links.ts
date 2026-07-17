@@ -1,6 +1,6 @@
 /**
  * Canonical hire links — site, GitHub, LinkedIn, demos.
- * Update GitHub username/repos and Loom URLs here; UI hides empty demo slots.
+ * GitHub: Deekshak11 (public portfolio repos, 2026).
  */
 
 export const links = {
@@ -10,32 +10,32 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/deekshak-dk/",
   linkedinDisplay: "linkedin.com/in/deekshak-dk",
 
-  /**
-   * Set once the public GitHub profile/org exists.
-   * Example: "https://github.com/deekshakdk11"
-   */
-  github: "" as string,
-  githubDisplay: "GitHub",
+  github: "https://github.com/Deekshak11",
+  githubDisplay: "github.com/Deekshak11",
 
-  /** Live products */
   businessOs: "https://app.deekshak.site",
 
-  /**
-   * Loom (or other) demo videos — same URL on site, GitHub README, LinkedIn Featured.
-   * Leave empty until recorded; buttons auto-hide.
-   */
   demos: {
     businessOs: "" as string,
     showRate: "" as string,
     leadGen: "" as string,
   },
 
-  /** Public repo URLs once pushed (no secrets). Empty = hide GitHub button. */
   repos: {
-    businessOs: "" as string,
-    showRate: "" as string,
-    leadGen: "" as string,
-    automationFoundations: "" as string,
+    businessOs: "https://github.com/Deekshak11/business-os",
+    portfolio: "https://github.com/Deekshak11/deekshak-portfolio",
+    n8nAutomations: "https://github.com/Deekshak11/n8n-automations",
+    showRate: "https://github.com/Deekshak11/show-rate-guardian",
+    leadGen: "https://github.com/Deekshak11/autonomous-lead-gen",
+    automationFoundations: "https://github.com/Deekshak11/n8n-automations",
+  },
+
+  /** Free community n8n templates (importable) */
+  n8nTemplates: {
+    bdr: "https://n8n.io/workflows/6983",
+    emailRag: "https://n8n.io/workflows/2852",
+    hubspot: "https://n8n.io/workflows/7233",
+    leadResearch: "https://n8n.io/workflows/5938",
   },
 } as const;
 

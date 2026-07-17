@@ -181,6 +181,26 @@ function SnapshotCard({
               Open live
             </a>
           ) : null}
+          {hasUrl(p.githubUrl) ? (
+            <a
+              href={p.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="glass-strong inline-flex min-h-10 items-center justify-center rounded-xl px-3.5 py-2 text-xs font-semibold transition hover:bg-white/10"
+            >
+              GitHub
+            </a>
+          ) : null}
+          {hasUrl(p.templateUrl) ? (
+            <a
+              href={p.templateUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-10 items-center justify-center rounded-xl px-3.5 py-2 text-xs font-semibold text-foreground/90 hover:text-foreground"
+            >
+              n8n template
+            </a>
+          ) : null}
         </div>
       </div>
     </motion.article>
@@ -262,18 +282,28 @@ function ExplainedCard({ p, index }: { p: CaseStudy; index: number }) {
         ))}
       </ul>
 
-      {hasUrl(p.liveUrl) ? (
-        <div className="mt-4">
+      <div className="mt-4 flex flex-wrap gap-2">
+        {hasUrl(p.githubUrl) ? (
           <a
-            href={p.liveUrl}
+            href={p.githubUrl}
             target="_blank"
             rel="noreferrer"
             className="btn-primary inline-flex min-h-10 items-center justify-center rounded-xl px-3.5 py-2 text-xs font-semibold"
           >
+            GitHub
+          </a>
+        ) : null}
+        {hasUrl(p.liveUrl) ? (
+          <a
+            href={p.liveUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="glass-strong inline-flex min-h-10 items-center justify-center rounded-xl px-3.5 py-2 text-xs font-semibold transition hover:bg-white/10"
+          >
             Open live
           </a>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
     </motion.article>
   );
 }

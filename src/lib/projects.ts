@@ -24,6 +24,8 @@ export type CaseStudy = {
   imageAlt?: string;
   liveUrl?: string;
   githubUrl?: string;
+  /** Free n8n.io community template (optional) */
+  templateUrl?: string;
   demoVideoUrl?: string;
   workflowDownload?: string;
   sourceLabel?: string;
@@ -56,7 +58,7 @@ export const caseStudies: CaseStudy[] = [
     image: "/projects/business-os-live.png",
     imageAlt: "Business OS product UI — strategist chat and pipeline",
     liveUrl: links.businessOs,
-    githubUrl: links.repos.businessOs || undefined,
+    githubUrl: links.repos.businessOs,
     sourceLabel: "Original product · live",
     bullets: [
       "Plan lock + human approval",
@@ -83,6 +85,8 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
     image: "/projects/n8n-bdr-gtm.png",
     imageAlt: "n8n canvas — AI BDR / GTM engine multi-stage workflow",
+    githubUrl: links.repos.n8nAutomations,
+    templateUrl: links.n8nTemplates.bdr,
     sourceLabel: "n8n automation",
     bullets: [
       "Agency + ICP enrichment",
@@ -109,6 +113,8 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
     image: "/projects/n8n-email-rag.png",
     imageAlt: "n8n canvas — AI email summarize, classify, RAG respond",
+    githubUrl: links.repos.n8nAutomations,
+    templateUrl: links.n8nTemplates.emailRag,
     sourceLabel: "n8n automation",
     bullets: [
       "Docs vectorized to Qdrant",
@@ -134,6 +140,8 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
     image: "/projects/n8n-hubspot-enrich.png",
     imageAlt: "n8n canvas — HubSpot enrichment and personalized outreach",
+    githubUrl: links.repos.n8nAutomations,
+    templateUrl: links.n8nTemplates.hubspot,
     sourceLabel: "n8n automation",
     bullets: [
       "HubSpot-triggered enrich",
@@ -160,6 +168,8 @@ export const caseStudies: CaseStudy[] = [
     featured: true,
     image: "/projects/n8n-lead-research.png",
     imageAlt: "n8n canvas — AI lead research and personalized email",
+    githubUrl: links.repos.n8nAutomations,
+    templateUrl: links.n8nTemplates.leadResearch,
     sourceLabel: "n8n automation",
     bullets: [
       "Per-lead company research",
@@ -178,6 +188,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Booked sales calls no-show. Generic reminders ignore risk, timing, and channel. Every missed meeting is protected revenue gone.",
     role: "Designed and ran the agent loop (risk → action → log). Runtime was Hermes-based; that agent stack is no longer active.",
+    githubUrl: links.repos.showRate,
     build:
       "On booking (or calendar event): pull context → LLM risk score → choose channel/delay (SMS/email/call path) → send reminder or offer reschedule → write outcome back to a log/sheet. Human override path when score is ambiguous.",
     result:
@@ -217,6 +228,7 @@ export const caseStudies: CaseStudy[] = [
     tools: ["Python", "Modal", "Agent tooling", "LLMs", "Enrichment APIs"],
     tag: "AI",
     hireRank: 7,
+    githubUrl: links.repos.leadGen,
     sourceLabel: "Shadow pipeline · explained",
     bullets: [
       "Source → enrich → personalize",
@@ -248,6 +260,7 @@ export const caseStudies: CaseStudy[] = [
     tools: ["n8n", "Make", "Zapier", "Webhooks", "CRM"],
     tag: "Automation",
     hireRank: 8,
+    githubUrl: links.repos.n8nAutomations,
     sourceLabel: "Ops layer · explained",
     bullets: [
       "Retries + dead-letters",
