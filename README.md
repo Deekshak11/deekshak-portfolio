@@ -1,50 +1,46 @@
-# deekshak.site — portfolio
+# deekshak-portfolio
 
-Personal portfolio for **Deekshak SS** — AI implementation, multi-agent systems, and production automation.
+Source for **[deekshak.site](https://deekshak.site)** — hire-facing portfolio for Deekshak SS (AI implementation · multi-agent · production automation).
 
-| | |
-|---|---|
-| **Live** | [deekshak.site](https://deekshak.site) |
-| **Flagship app** | [app.deekshak.site](https://app.deekshak.site) |
-| **Author** | Deekshak SS |
+[![Live site](https://img.shields.io/badge/Live-deekshak.site-14b8a6?style=for-the-badge)](https://deekshak.site)
+[![Business OS](https://img.shields.io/badge/Flagship-app.deekshak.site-0ea5e9?style=for-the-badge)](https://app.deekshak.site)
 
 ---
 
-## What’s on the site
+## What the site proves
 
-- **Hero** — employer-hire positioning (AI implementation / orchestration)  
-- **Proof** — Business OS case study + live demo  
-- **Work** — snapshot cards (n8n canvases + product UI) and **explained** shadow systems  
-- **Stack / process / contact**
-
-Design system: dark glass UI, Inter + Instrument Serif, neon brand accents (see `DESIGN-SYSTEM.md`).
+| Section | Content |
+|---------|---------|
+| **Flagship** | Business OS live demo, walkthrough video, product snapshot |
+| **Behind the scenes** | Dense RAG vaults (Hormozi systems + Copy OS scale) |
+| **Work** | n8n canvases + explained shadow systems (Show-Rate, Agency OS, Signal OS) |
+| **Credentials** | Anthropic / Microsoft certs framed as secondary to shipping |
+| **Process / Why** | Implementation loop hiring managers recognize |
 
 ## Stack
 
-- TanStack Start / Vite + React  
-- Motion animations  
-- Deployed on **Vercel**  
-- Assets under `public/projects/` (PNG snapshots)
+- TanStack Start / Vite · React · TypeScript  
+- Motion · Tailwind-style design tokens (Inter + Instrument Serif)  
+- Deploy: Vercel  
 
-## Local dev
+## Local
 
 ```powershell
-cd portfolio-site   # or site/
+cd site   # or repo root if this is the app root
 npm install
 npm run dev
 ```
 
-## Deploy
+## Related code
 
-```powershell
-npx vercel --prod --yes
-```
-
-## Project data
-
-Canonical project list and GitHub links: `src/lib/projects.ts` and `src/lib/links.ts`.
+| Repo | Role |
+|------|------|
+| [business-os](https://github.com/Deekshak11/business-os) | Flagship multi-agent product |
+| [agency-os](https://github.com/Deekshak11/agency-os) | Outbound factory |
+| [automation-systems](https://github.com/Deekshak11/automation-systems) | n8n production graphs |
+| [show-rate-guardian](https://github.com/Deekshak11/show-rate-guardian) | No-show agent skills |
+| [signal-os](https://github.com/Deekshak11/signal-os) | Agentic infra docs |
 
 ## License
 
-Portfolio content and original code © Deekshak SS.  
-n8n workflow screenshots are of free public community templates used as portfolio orchestration proof.
+MIT for original portfolio code.
