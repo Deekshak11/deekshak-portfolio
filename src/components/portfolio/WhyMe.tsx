@@ -4,15 +4,15 @@ import { SectionHeader, SectionShell } from "./Section";
 const reasons = [
   {
     title: "I ship systems, not prompts.",
-    body: "Live products and workflows with gates, retries, and demos — the bar for implementation roles.",
+    body: "Live products and workflows with gates, retries, and demos. That is the bar for implementation roles.",
   },
   {
     title: "I close the loop.",
-    body: "Diagnose → prototype → harden → measure. Silent failures are bugs, not “model quirks.”",
+    body: "Diagnose, prototype, harden, measure. Silent failures are bugs, not model quirks.",
   },
   {
     title: "I speak ops and product.",
-    body: "Every build maps to a metric teams already track: show rate, lead quality, time-to-artifact.",
+    body: "Every build maps to a metric teams already track: show rate, missed-call recovery, lead quality, time to artifact.",
   },
 ];
 
@@ -29,7 +29,7 @@ export function WhyMe() {
             </span>
           </>
         }
-        description="What you get on an AI implementation team — ownership of outcomes, not a tool list."
+        description="What you get on an AI implementation team: ownership of outcomes, not a tool list."
         align="center"
       />
 

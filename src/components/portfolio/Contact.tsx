@@ -69,9 +69,9 @@ export function Contact() {
               viewport={{ once: true }}
               className="mt-3 max-w-lg text-pretty text-[15px] text-muted-foreground sm:mt-4 sm:text-base md:text-lg"
             >
-              Best fit: remote roles in AI implementation, agent orchestration,
-              or automation engineering where someone owns the loop from unclear
-              brief to production system.
+              Best fit is remote AI implementation, agent orchestration, or
+              automation engineering. Roles where someone owns the loop from a
+              fuzzy brief to a system that actually runs in production.
             </motion.p>
 
             <div className="mt-6 space-y-2.5 sm:mt-8 sm:space-y-3">
@@ -123,8 +123,8 @@ export function Contact() {
               Start with the proof
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Available remote · India & international. Prefer teams that evaluate
-              on demos and ownership, not keyword bingo.
+              Available remote, India and international. Prefer teams that
+              evaluate on demos and ownership, not keyword bingo.
             </p>
             <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:gap-3">
               <a
@@ -157,9 +157,15 @@ export function Contact() {
           <div className="flex flex-col gap-8 sm:gap-6 md:flex-row md:items-start md:justify-between">
             <div className="min-w-0">
               <div className="flex items-center gap-2.5">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-neon to-neon-2 text-sm font-semibold text-primary-foreground shadow-glow">
-                  DS
-                </span>
+                <img
+                  src="/logo-mark-128.png"
+                  srcSet="/logo-mark-64.png 1x, /logo-mark-128.png 2x, /logo-mark.png 3x"
+                  width={36}
+                  height={36}
+                  alt=""
+                  className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-glow ring-1 ring-white/12"
+                  decoding="async"
+                />
                 <div>
                   <p className="text-sm font-medium">Deekshak SS</p>
                   <p className="text-xs text-muted-foreground">
@@ -168,8 +174,8 @@ export function Contact() {
                 </div>
               </div>
               <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-                Shipping multi-agent and automation systems employers can
-                evaluate live.
+                Multi-agent and automation systems you can open and evaluate
+                yourself.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-8 text-sm sm:gap-10">
@@ -200,6 +206,14 @@ export function Contact() {
                       className="inline-flex min-h-8 items-center hover:text-foreground"
                     >
                       About
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#certs"
+                      className="inline-flex min-h-8 items-center hover:text-foreground"
+                    >
+                      Credentials
                     </a>
                   </li>
                   <li>

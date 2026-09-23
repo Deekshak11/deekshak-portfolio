@@ -1,5 +1,5 @@
 /**
- * Global ambient — friend mid-page pattern.
+ * Global ambient - friend mid-page pattern.
  * Fixed layer is intentionally quiet: deep navy/black + dull tinted wash.
  * Bright orbs live only on Hero and Contact (local to those sections).
  */
@@ -18,7 +18,7 @@ export function Ambient() {
         }}
       />
 
-      {/* Dull multi-hue wash — colorful family, low chroma (not bright mid) */}
+      {/* Dull multi-hue wash - colorful family, low chroma (not bright mid) */}
       <div
         className="absolute inset-0 opacity-70"
         style={{

@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { links } from "@/lib/links";
+import { hasUrl, links } from "@/lib/links";
 
 export function Hero() {
   return (
@@ -50,9 +50,9 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mt-4 max-w-xl text-balance text-base font-semibold leading-snug text-foreground sm:mt-5 sm:text-lg md:text-xl"
             >
-              AI implementation engineer — I ship multi-agent systems, RAG, and
-              production automation that turn vague ops problems into reliable
-              workflows.
+              I build AI systems teams can actually run. Multi-agent workflows,
+              RAG, voice agents, and production automation for messy ops
+              problems.
             </motion.p>
 
             <motion.p
@@ -61,8 +61,8 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="mt-3 max-w-xl text-pretty text-[15px] leading-relaxed text-muted-foreground sm:mt-4 sm:text-base"
             >
-              Not research notebooks. Orchestration with approval gates, real
-              demos, and outcomes you can open. Flagship:{" "}
+              Fewer notebook demos. More approval gates and things you can
+              click. Start with{" "}
               <a
                 href={links.businessOs}
                 target="_blank"
@@ -70,6 +70,31 @@ export function Hero() {
                 className="text-foreground underline decoration-neon/40 underline-offset-4 hover:decoration-neon"
               >
                 Business OS
+              </a>
+              , the flagship. I also build{" "}
+              <a
+                href="#hvac-voice-agent"
+                className="text-foreground underline decoration-neon/40 underline-offset-4 hover:decoration-neon"
+              >
+                AI voice agents
+              </a>{" "}
+              that turn a missed call into a booked job. Proof:{" "}
+              <a
+                href={links.demos.voiceAgentDaytime}
+                target="_blank"
+                rel="noreferrer"
+                className="text-foreground underline decoration-neon/40 underline-offset-4 hover:decoration-neon"
+              >
+                daytime
+              </a>
+              {" · "}
+              <a
+                href={links.demos.voiceAgentAfterHours}
+                target="_blank"
+                rel="noreferrer"
+                className="text-foreground underline decoration-neon/40 underline-offset-4 hover:decoration-neon"
+              >
+                after hours
               </a>
               .
             </motion.p>
@@ -110,9 +135,28 @@ export function Hero() {
               >
                 Live demo
               </a>
+              {hasUrl(links.demos.businessOsYoutube) ? (
+                <a
+                  href={links.demos.businessOsYoutube}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-primary-lg inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold sm:w-auto"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden
+                  >
+                    <path d="M8 5.14v13.72L19 12 8 5.14z" />
+                  </svg>
+                  Watch demo
+                </a>
+              ) : null}
               <a
                 href="#contact"
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-foreground/90 transition hover:text-foreground sm:w-auto"
+                className="glass-strong inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-foreground transition hover:bg-white/10 sm:w-auto"
               >
                 Contact
               </a>
@@ -124,7 +168,7 @@ export function Hero() {
               transition={{ delay: 0.7, duration: 0.6 }}
               className="mt-8 flex flex-wrap gap-2 sm:mt-10"
             >
-              {["Multi-agent", "RAG", "Production", "Automation"].map((t) => (
+              {["Multi-agent", "RAG", "Voice agents", "Production", "Automation"].map((t) => (
                 <span
                   key={t}
                   className="glass rounded-full px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground sm:px-3 sm:text-[11px] sm:tracking-[0.14em]"

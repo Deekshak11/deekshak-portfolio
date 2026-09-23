@@ -41,13 +41,18 @@ export function Nav() {
       <nav className="glass mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-2xl px-3 py-2.5 transition-all duration-500 sm:px-5 sm:py-3">
         <a
           href="#top"
-          className="group flex min-w-0 shrink items-center gap-2 sm:gap-2.5"
+          className="group flex min-w-0 shrink items-center gap-2.5 sm:gap-3"
           onClick={() => setOpen(false)}
         >
-          <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-neon to-neon-2 text-sm font-semibold text-primary-foreground shadow-glow">
-            DS
-            <span className="absolute inset-0 rounded-xl bg-white/10 opacity-0 transition group-hover:opacity-100" />
-          </span>
+          <img
+            src="/logo-mark-128.png"
+            srcSet="/logo-mark-64.png 1x, /logo-mark-128.png 2x, /logo-mark.png 3x"
+            width={36}
+            height={36}
+            alt="Deekshak SS"
+            className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-glow ring-1 ring-white/12 transition group-hover:ring-white/25"
+            decoding="async"
+          />
           <span className="hidden truncate text-sm font-medium tracking-tight sm:block">
             Deekshak SS
           </span>

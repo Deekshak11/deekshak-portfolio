@@ -1,6 +1,6 @@
 /**
- * Canonical hire links — site, GitHub, LinkedIn, demos.
- * GitHub: Deekshak11 — public portfolio repos rebuilt from real project sources.
+ * Canonical hire links - site, GitHub, LinkedIn, demos.
+ * GitHub: Deekshak11 - public portfolio repos rebuilt from real project sources.
  * No third-party template marketplace links.
  */
 
@@ -17,7 +17,16 @@ export const links = {
   businessOs: "https://app.deekshak.site",
 
   demos: {
-    businessOs: "" as string,
+    /** HVAC voice agent — latest two public videos on @deek-shak. Resume scanner excluded. */
+    voiceAgentDaytime: "https://www.youtube.com/watch?v=plnW4h-F1t4",
+    voiceAgentAfterHours: "https://www.youtube.com/watch?v=4CNmYzvxe9U",
+    /** Self-hosted player on the portfolio (Featured / Work modal). */
+    businessOs: "/demos/business-os-demo.mp4",
+    /**
+     * Share / resume / external “watch demo” links.
+     * Prefer this over #flagship (hash does not auto-play the video).
+     */
+    businessOsYoutube: "https://youtu.be/VIuVrRgLn9c",
     showRate: "" as string,
     leadGen: "" as string,
   },

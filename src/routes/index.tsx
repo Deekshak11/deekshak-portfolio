@@ -6,6 +6,7 @@ import { Featured } from "@/components/portfolio/Featured";
 import { Timeline } from "@/components/portfolio/Timeline";
 import { About } from "@/components/portfolio/About";
 import { Tools } from "@/components/portfolio/Tools";
+import { Certifications } from "@/components/portfolio/Certifications";
 import { Process } from "@/components/portfolio/Process";
 import { WhyMe } from "@/components/portfolio/WhyMe";
 import { Contact } from "@/components/portfolio/Contact";
@@ -16,8 +17,8 @@ export const Route = createFileRoute("/")({
 
 /**
  * Employer-hire order (research pattern):
- * Hero → Proof → Work → About → Stack → Process → Why → Contact
- * Projects before long about; skills after evidence.
+ * Hero → Proof → Work → About → Stack → Certs → Process → Why → Contact
+ * Projects before long about; credentials after evidence, not instead of it.
  */
 function Index() {
   return (
@@ -29,6 +30,7 @@ function Index() {
       <Timeline />
       <About />
       <Tools />
+      <Certifications />
       <Process />
       <WhyMe />
       <Contact />

@@ -5,22 +5,22 @@ const steps = [
   {
     n: "01",
     label: "Problem",
-    hint: "Find what's actually broken — not what was asked for.",
+    hint: "Find what's actually broken, not only what was asked for.",
   },
   {
     n: "02",
     label: "Prototype",
-    hint: "Cheapest path that could work in production conditions.",
+    hint: "Cheapest path that could work under production conditions.",
   },
   {
     n: "03",
     label: "Harden",
-    hint: "Approval gates, retries, observability — silent failures are bugs.",
+    hint: "Approval gates, retries, observability. Silent failures are bugs.",
   },
   {
     n: "04",
     label: "Ship + measure",
-    hint: "Deploy, demo, map to a number the business already tracks.",
+    hint: "Deploy, demo, and map it to a number the business already tracks.",
   },
 ];
 
@@ -37,7 +37,7 @@ export function Process() {
             </span>
           </>
         }
-        description="How I approach AI implementation work on a team — not a consulting sales funnel."
+        description="How I approach AI implementation on a team. Not a consulting sales funnel."
       />
 
       <div className="mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 md:mt-14">

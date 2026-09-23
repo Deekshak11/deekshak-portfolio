@@ -50,7 +50,7 @@ export function SectionHeader({
   );
 }
 
-/** Shared section shell — consistent max-width + padding */
+/** Shared section shell - consistent max-width + padding */
 export function SectionShell({
   id,
   children,

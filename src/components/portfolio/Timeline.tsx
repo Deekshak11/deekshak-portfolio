@@ -8,14 +8,16 @@ import {
 } from "@/lib/projects";
 import { hasUrl } from "@/lib/links";
 import { ProjectLightbox } from "./ProjectLightbox";
+import { DemoVideoModal } from "./DemoVideoModal";
 
 /**
  * Two proof modes:
  * - Snapshot cards (PNG + optional live)
- * - Explained cards (shadow/retired systems — architecture, hosting, why no UI)
+ * - Explained cards (shadow/retired systems - architecture, hosting, why no UI)
  */
 export function Timeline() {
   const [active, setActive] = useState<CaseStudy | null>(null);
+  const [videoProject, setVideoProject] = useState<CaseStudy | null>(null);
 
   return (
     <SectionShell id="work">
@@ -34,7 +36,7 @@ export function Timeline() {
             </span>
           </>
         }
-        description="Where there is a UI or canvas, you get a snapshot (and live when it exists). Where the system ran in the background — calendars, messages, job queues — you get an honest explanation: how it works, how it connects, where it ran, and why there is no product screenshot."
+        description="If it has a UI or canvas, you get a snapshot, and a live link when one exists. Voice agents are the other proof: the business math and the live call, both on YouTube. If it only ran in the background, I explain how it worked. No fake product screens."
       />
 
       <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-2 md:mt-12">
@@ -44,6 +46,9 @@ export function Timeline() {
             p={p}
             index={i}
             onSnapshot={() => setActive(p)}
+            onWatchDemo={
+              hasUrl(p.demoVideoUrl) ? () => setVideoProject(p) : undefined
+            }
           />
         ))}
       </div>
@@ -52,16 +57,15 @@ export function Timeline() {
         <>
           <div className="mt-14 sm:mt-16">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-              Shadow & supporting systems
+              Shadow and supporting systems
             </p>
             <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
               Built to run without a homepage
             </h3>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Agentic and ops workflows often have no single screen — they
-              fire on events, write logs, and message people through tools they
-              already use. These cards document that work without inventing a
-              fake UI.
+              Plenty of agentic and ops work never gets a pretty product page.
+              It fires on events, writes logs, and messages people in tools they
+              already use. These cards document that work as it actually ran.
             </p>
           </div>
           <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:gap-5 lg:grid-cols-1">
@@ -80,6 +84,15 @@ export function Timeline() {
         liveUrl={active?.liveUrl}
         onClose={() => setActive(null)}
       />
+      {videoProject && hasUrl(videoProject.demoVideoUrl) ? (
+        <DemoVideoModal
+          open
+          src={videoProject.demoVideoUrl}
+          title={`${videoProject.name} walkthrough`}
+          liveUrl={videoProject.liveUrl}
+          onClose={() => setVideoProject(null)}
+        />
+      ) : null}
     </SectionShell>
   );
 }
@@ -88,10 +101,12 @@ function SnapshotCard({
   p,
   index,
   onSnapshot,
+  onWatchDemo,
 }: {
   p: CaseStudy;
   index: number;
   onSnapshot: () => void;
+  onWatchDemo?: () => void;
 }) {
   return (
     <motion.article
@@ -99,6 +114,7 @@ function SnapshotCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-24px" }}
       transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.2) }}
+      id={p.id}
       className="glass-strong group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl shadow-card transition hover:bg-white/[0.03]"
     >
       <button
@@ -140,7 +156,28 @@ function SnapshotCard({
         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
           {p.outcomeLine}
         </p>
-        {p.bullets?.length ? (
+        {p.outcomes?.length ? (
+          <div className="mt-3 space-y-3">
+            {p.outcomes.map((group) => (
+              <div key={group.label}>
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-neon">
+                  {group.label}
+                </p>
+                <ul className="mt-1.5 space-y-1.5">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2 text-xs leading-snug text-foreground/85 sm:text-[13px]"
+                    >
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-neon" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ) : p.bullets?.length ? (
           <ul className="mt-3 space-y-1.5">
             {p.bullets.map((b) => (
               <li
@@ -164,23 +201,61 @@ function SnapshotCard({
           ))}
         </ul>
         <div className="mt-4 flex flex-col gap-2 sm:mt-5 sm:flex-row sm:flex-wrap">
-          <button
-            type="button"
-            onClick={onSnapshot}
-            className="btn-primary inline-flex min-h-10 items-center justify-center rounded-xl px-3.5 py-2 text-xs font-semibold"
-          >
-            View snapshot
-          </button>
           {hasUrl(p.liveUrl) ? (
             <a
               href={p.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="glass-strong inline-flex min-h-10 items-center justify-center rounded-xl px-3.5 py-2 text-xs font-semibold transition hover:bg-white/10"
+              className="btn-primary inline-flex min-h-10 items-center justify-center rounded-xl px-3.5 py-2 text-xs font-semibold"
             >
               Open live
             </a>
           ) : null}
+          {onWatchDemo ? (
+            <button
+              type="button"
+              onClick={onWatchDemo}
+              className="btn-primary inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+            >
+              <svg
+                width="11"
+                height="11"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden
+              >
+                <path d="M8 5.14v13.72L19 12 8 5.14z" />
+              </svg>
+              Watch demo
+            </button>
+          ) : null}
+          {p.watchLinks?.map((w) => (
+            <a
+              key={w.href}
+              href={w.href}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-primary inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+            >
+              <svg
+                width="11"
+                height="11"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden
+              >
+                <path d="M8 5.14v13.72L19 12 8 5.14z" />
+              </svg>
+              {w.label}
+            </a>
+          ))}
+          <button
+            type="button"
+            onClick={onSnapshot}
+            className="glass-strong inline-flex min-h-10 items-center justify-center rounded-xl px-3.5 py-2 text-xs font-semibold transition hover:bg-white/10"
+          >
+            View snapshot
+          </button>
           {hasUrl(p.githubUrl) ? (
             <a
               href={p.githubUrl}
@@ -189,16 +264,6 @@ function SnapshotCard({
               className="glass-strong inline-flex min-h-10 items-center justify-center rounded-xl px-3.5 py-2 text-xs font-semibold transition hover:bg-white/10"
             >
               GitHub
-            </a>
-          ) : null}
-          {hasUrl(p.templateUrl) ? (
-            <a
-              href={p.templateUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-10 items-center justify-center rounded-xl px-3.5 py-2 text-xs font-semibold text-foreground/90 hover:text-foreground"
-            >
-              n8n template
             </a>
           ) : null}
         </div>
@@ -244,7 +309,7 @@ function ExplainedCard({ p, index }: { p: CaseStudy; index: number }) {
           label="How it connects"
           body={p.connectedTo ?? p.build}
         />
-        <ExplainBlock label="Where it ran" body={p.hosting ?? "—"} />
+        <ExplainBlock label="Where it ran" body={p.hosting ?? "Not published."} />
       </div>
 
       {p.whyNoScreenshot ? (
@@ -283,6 +348,16 @@ function ExplainedCard({ p, index }: { p: CaseStudy; index: number }) {
       </ul>
 
       <div className="mt-4 flex flex-wrap gap-2">
+        {hasUrl(p.liveUrl) ? (
+          <a
+            href={p.liveUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-primary inline-flex min-h-10 items-center justify-center rounded-xl px-3.5 py-2 text-xs font-semibold"
+          >
+            Open live
+          </a>
+        ) : null}
         {hasUrl(p.githubUrl) ? (
           <a
             href={p.githubUrl}
@@ -291,16 +366,6 @@ function ExplainedCard({ p, index }: { p: CaseStudy; index: number }) {
             className="btn-primary inline-flex min-h-10 items-center justify-center rounded-xl px-3.5 py-2 text-xs font-semibold"
           >
             GitHub
-          </a>
-        ) : null}
-        {hasUrl(p.liveUrl) ? (
-          <a
-            href={p.liveUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="glass-strong inline-flex min-h-10 items-center justify-center rounded-xl px-3.5 py-2 text-xs font-semibold transition hover:bg-white/10"
-          >
-            Open live
           </a>
         ) : null}
       </div>

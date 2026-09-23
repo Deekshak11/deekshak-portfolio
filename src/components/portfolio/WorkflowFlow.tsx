@@ -1,4 +1,4 @@
-/** Kept for compatibility — process section now uses card grid (friend layout). */
+/** Kept for compatibility - process section now uses card grid (friend layout). */
 export type FlowNode = { label: string; hint?: string };
 
 export function WorkflowFlow({

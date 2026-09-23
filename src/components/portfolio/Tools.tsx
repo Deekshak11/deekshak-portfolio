@@ -8,11 +8,11 @@ const groups = [
   },
   {
     label: "AI systems",
-    tools: ["RAG", "LLM APIs", "Eval loops", "Human-in-the-loop"],
+    tools: ["RAG", "Voice agents", "LLM APIs", "Eval loops", "Human-in-the-loop"],
   },
   {
     label: "Automation",
-    tools: ["n8n", "Make", "Zapier", "Webhooks", "CRM"],
+    tools: ["n8n", "Google Calendar", "Webhooks", "CRM", "Make", "Zapier"],
   },
   {
     label: "Deploy",
@@ -37,7 +37,7 @@ export function Tools() {
             </span>
           </>
         }
-        description="No skill bars. These show up in the case studies — not as a laundry list of every tool ever touched."
+        description="No skill bars. These show up in the case studies, not as a laundry list of every tool I ever touched."
       />
 
       <div className="mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 md:mt-14">
